@@ -6,7 +6,8 @@ public class Ledger {
 
     public static void displayAll(){
         List<Transaction> transactions = FileManager.readTransaction();
-
+//loops back through the list to show all transactions
+//there are easier ways to do this
         for(int i = transactions.size() - 1; i >= 0; i--){
             Transaction t = transactions.get(i);
             printTransaction(t);
@@ -16,7 +17,7 @@ public class Ledger {
         List<Transaction> transactions = FileManager.readTransaction();
         for(int i = transactions.size() - 1; i >= 0; i--){
             Transaction t = transactions.get(i);
-            if(t.getAmount() > 0){
+            if(t.getAmount() < 0){
                 printTransaction(t);
             }
         }
@@ -25,7 +26,7 @@ public class Ledger {
         List<Transaction> transactions = FileManager.readTransaction();
         for(int i = transactions.size() - 1; i >= 0; i--){
             Transaction t = transactions.get(i);
-            if(t.getAmount() < 0){
+            if(t.getAmount() > 0){
                 printTransaction(t);
             }
         }
